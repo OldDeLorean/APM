@@ -1,0 +1,111 @@
+/* Home explorer (SupplementPage). Everything is scoped under .apm-explorer; the page's own styles are not needed. */
+.apm-explorer{--ax-ink:#24313b;--ax-muted:#66727c;--ax-faint:#8f9aa3;--ax-line:#dbe1e5;--ax-panel-bg:#fbfbfc;--ax-accent:#3f6f95;--ax-accent-bg:#e5eef5;--ax-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;height:min(80vh,1000px);min-height:600px;
+  font:13px/1.45 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ax-ink);background:#fff;border:1px solid var(--ax-line);border-radius:10px;overflow:hidden;
+  box-shadow:0 6px 28px rgba(28,45,60,.06);text-align:left;isolation:isolate}
+.apm-explorer *,.apm-explorer *::before,.apm-explorer *::after{box-sizing:border-box}
+.apm-explorer button,.apm-explorer select,.apm-explorer input{font:inherit;color:inherit;margin:0}
+.apm-explorer [hidden]{display:none!important}
+
+/* Expanded mode: done in CSS, so it works where the Fullscreen API is missing. */
+.apm-explorer.ax-expanded,.apm-explorer:fullscreen{position:fixed;inset:0;z-index:2147483000;width:auto;height:auto;min-height:0;max-height:none;border:0;border-radius:0;box-shadow:none}
+.apm-explorer:-webkit-full-screen{position:fixed;inset:0;width:100%;height:100%;border:0;border-radius:0}
+html.apm-explorer-locked,html.apm-explorer-locked body{overflow:hidden!important}
+
+/* Toolbar */
+.apm-explorer .ax-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:9px 12px;border-bottom:1px solid var(--ax-line);background:#fafbfc;flex:none}
+.apm-explorer .ax-group{display:flex;align-items:center;gap:6px}
+.apm-explorer .ax-end{margin-left:auto}
+.apm-explorer button,.apm-explorer select{height:28px;padding:0 10px;border:1px solid #d6dde2;border-radius:6px;background:#fff;font-size:12px;cursor:pointer;color:#45535e;white-space:nowrap}
+.apm-explorer button:hover:not(:disabled){background:#f0f4f7}
+.apm-explorer button[aria-pressed="true"],.apm-explorer button[aria-selected="true"]{background:var(--ax-accent-bg);border-color:#b5c9d9;color:#204a6b}
+.apm-explorer button:disabled,.apm-explorer input:disabled{opacity:.45;cursor:default}
+.apm-explorer button:focus-visible,.apm-explorer select:focus-visible,.apm-explorer input:focus-visible,.apm-explorer [tabindex]:focus-visible{outline:2px solid #6d9cc4;outline-offset:1px}
+.apm-explorer .ax-slider{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ax-muted);white-space:nowrap}
+.apm-explorer input[type=range]{width:72px;accent-color:var(--ax-accent)}
+.apm-explorer .ax-expand{font-weight:600}
+
+/* Main area: panel | resizer | canvas */
+.apm-explorer .ax-main{flex:1;min-height:0;display:grid;grid-template-columns:var(--ax-panel,380px) 6px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.apm-explorer .ax-panel{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--ax-panel-bg)}
+.apm-explorer .ax-tabs{display:flex;gap:6px;padding:8px;border-bottom:1px solid var(--ax-line);flex:none}
+.apm-explorer .ax-tabs button{flex:1}
+.apm-explorer .ax-tab{flex:1;min-height:0;display:flex;flex-direction:column}
+.apm-explorer .ax-resizer{cursor:col-resize;background:#f2f5f7;border-left:1px solid var(--ax-line);border-right:1px solid var(--ax-line);touch-action:none}
+.apm-explorer .ax-resizer:hover,.apm-explorer .ax-resizer:focus-visible{background:#c6d6e3;outline:none}
+.apm-explorer .ax-viewport{position:relative;min-width:0;min-height:0;overflow:hidden;outline:none;background:radial-gradient(ellipse at 50% 38%,#fdfdfc 0%,#f1f3f5 100%)}
+.apm-explorer .ax-viewport canvas{display:block}
+
+/* State tree */
+.apm-explorer .ax-state{flex:1;min-height:0;overflow:auto;padding:6px 0 18px;font:12px/1.65 var(--ax-mono)}
+.apm-explorer .ax-tree-children{padding-left:14px}
+.apm-explorer .ax-tree-row{display:flex;gap:6px;padding:1px 10px 1px 8px;white-space:nowrap;cursor:default;border-left:3px solid transparent}
+.apm-explorer .ax-tree-row[aria-expanded]{cursor:pointer}
+.apm-explorer .ax-tree-row:hover{background:#f0f3f6}
+.apm-explorer .ax-tree-row[aria-selected="true"]{background:#dceaf5;border-left-color:#4f7799;font-weight:600}
+.apm-explorer .ax-chevron{width:10px;flex:none;color:#9aa5ad}
+.apm-explorer .ax-key{color:#3e5468}
+.apm-explorer .ax-value{color:#7d8890;overflow:hidden;text-overflow:ellipsis}
+
+/* Program */
+.apm-explorer .ax-program{flex:1;min-height:0;display:flex;flex-direction:column}
+.apm-explorer .ax-provenance{flex:none;max-height:42%;overflow:auto;padding:10px 12px;font-size:12px;border-bottom:1px solid var(--ax-line)}
+.apm-explorer .ax-provenance strong{display:block;color:var(--ax-accent);font-size:12px}
+.apm-explorer .ax-explain{margin:6px 0 8px;color:var(--ax-muted);font-size:12px;line-height:1.55}
+.apm-explorer .ax-chain{display:flex;flex-direction:column;gap:3px}
+.apm-explorer .ax-chain button{height:auto;display:block;text-align:left;padding:5px 8px;border:0;border-left:2px solid #dbe3e9;border-radius:0;background:transparent;white-space:normal}
+.apm-explorer .ax-chain button[aria-pressed="true"]{border-left-color:#4f7799;background:#edf3f7}
+.apm-explorer .ax-chain span{display:block;font-size:10px;color:var(--ax-faint)}
+.apm-explorer .ax-chain b{font-weight:500;font-size:11.5px;color:#36597a;overflow-wrap:anywhere}
+.apm-explorer .ax-call{display:block;margin-top:8px;font:11px/1.5 var(--ax-mono);color:#6b7680;white-space:pre-wrap;overflow-wrap:anywhere}
+.apm-explorer .ax-file{flex:none;display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--ax-line);font-size:11px;color:var(--ax-muted)}
+.apm-explorer .ax-file select{flex:1;min-width:0;font:11px var(--ax-mono)}
+.apm-explorer .ax-file label{display:flex;gap:4px;align-items:center;white-space:nowrap}
+.apm-explorer .ax-source{flex:1;min-height:0;overflow:auto;background:#fff}
+.apm-explorer .ax-source-body{position:relative;min-width:100%}
+.apm-explorer .ax-line{position:absolute;left:0;right:0;height:20px;display:flex;white-space:pre;font:12px/20px var(--ax-mono);cursor:default}
+.apm-explorer .ax-line.ax-creates{cursor:pointer}
+.apm-explorer .ax-line.ax-creates .ax-ln{color:#4f7799;font-weight:600}
+.apm-explorer .ax-line:hover{background:#f4f7f9}
+.apm-explorer .ax-line[aria-selected="true"]{background:#e3edf6;box-shadow:inset 3px 0 #4b7798}
+.apm-explorer .ax-ln{flex:none;width:46px;padding-right:10px;text-align:right;color:#a5afb6;user-select:none}
+.apm-explorer .ax-line code{font:inherit}
+.apm-explorer .ax-keyword{color:#8f4f7d}.apm-explorer .ax-string{color:#5f7f4c}.apm-explorer .ax-number{color:#b5823e}.apm-explorer .ax-comment{color:#9aa3a9}
+
+/* Overlays on the canvas */
+.apm-explorer .ax-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:6px 12px;border:1px solid #dde3e7;border-radius:20px;background:rgba(255,255,255,.88);font-size:11px;color:var(--ax-muted);white-space:nowrap;pointer-events:none}
+.apm-explorer .ax-chip{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.96)}
+.apm-explorer .ax-veil{position:absolute;inset:0;display:grid;place-items:center;background:rgba(250,250,249,.97);z-index:5;text-align:center;color:var(--ax-muted);font-size:13px}
+.apm-explorer .ax-bar{width:260px;height:4px;margin:10px auto 6px;border-radius:2px;background:#e3e8ec;overflow:hidden}
+.apm-explorer .ax-bar i{display:block;height:100%;background:var(--ax-accent);transition:width .2s}
+.apm-explorer .object-tag{display:flex;flex-direction:column;gap:2px;transform:translateY(-14px);padding:6px 10px;border:1px solid #7f9db7;border-radius:6px;background:rgba(255,255,255,.97);box-shadow:0 2px 10px rgba(23,39,55,.14);font:600 12px/1.3 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#233645;white-space:nowrap;text-align:center}
+.apm-explorer .object-tag i{font:400 10.5px/1.3 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#62727e}
+.apm-explorer .graph-label,.apm-explorer .ax-graph-label{display:block;padding:3px 7px;border:1px solid #d5dde3;border-radius:5px;background:rgba(255,255,255,.95);font:11px/1.3 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#40525e;white-space:nowrap;pointer-events:none}
+.apm-explorer .graph-label.entrance{border-color:#2ec27e;color:#1d7a50}
+
+/* Build bar */
+.apm-explorer .ax-build{flex:none;display:grid;grid-template-columns:auto auto auto minmax(120px,1fr) 11ch;grid-template-rows:auto auto;align-items:center;gap:6px 10px;padding:9px 12px;border-top:1px solid var(--ax-line);background:#fafbfc}
+.apm-explorer .ax-build input[type=range]{width:100%}
+.apm-explorer .ax-primary{font-weight:600;min-width:96px}
+.apm-explorer .ax-counter{font:12px var(--ax-mono);font-variant-numeric:tabular-nums;color:var(--ax-muted);text-align:right}
+.apm-explorer .ax-hud{grid-column:1 / -1;display:flex;gap:12px;align-items:baseline;min-width:0;height:18px;overflow:hidden}
+.apm-explorer .ax-stage{flex:none;width:23ch;white-space:nowrap;font-weight:600;font-size:12px;color:#36597a}
+.apm-explorer .ax-hud code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:11.5px var(--ax-mono);color:var(--ax-muted)}
+
+/* Narrow windows: the panel goes under the canvas. */
+@media (max-width:700px){
+  .apm-explorer{height:auto;min-height:0}
+  .apm-explorer .ax-main{grid-template-columns:minmax(0,1fr);grid-template-rows:360px 300px;flex:none}
+  .apm-explorer .ax-panel{grid-row:2;border-top:1px solid var(--ax-line)}
+  .apm-explorer .ax-resizer{display:none}
+  .apm-explorer .ax-viewport{grid-row:1}
+  .apm-explorer .ax-end{margin-left:0}
+  .apm-explorer input[type=range]{width:56px}
+  .apm-explorer.ax-expanded .ax-main{flex:1;grid-template-rows:minmax(0,1fr) 38%}
+  .apm-explorer .ax-build{grid-template-columns:auto auto minmax(80px,1fr) 10ch}
+  .apm-explorer .ax-build select{display:none}
+  .apm-explorer .ax-hint{font-size:10px}
+}
+.apm-explorer .ax-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:#f7f8f8;text-align:center}
+.apm-explorer .ax-fallback img{max-width:100%;max-height:78%;object-fit:contain;border-radius:6px}
+.apm-explorer .ax-fallback p{margin:0;max-width:520px;font-size:12.5px;color:var(--ax-muted)}
