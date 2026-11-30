@@ -34,7 +34,7 @@
       <a class="pp-btn" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Code <span class="pp-soon">soon</span></a>
     </div>
   </div>
-  <nav aria-label="Contents"><p class="eyebrow">Contents</p><ol><li><a href="#home"><i>01</i>Home explorer</a></li><li><a href="#results"><i>02</i>Comparisons</a></li><li><a href="#island"><i>03</i>Island</a></li><li><a href="#method"><i>04</i>Method</a></li><li><a href="#gallery"><i>05</i>More examples</a></li><li><a href="#citation"><i>06</i>BibTeX</a></li></ol></nav>
+  <nav aria-label="Contents"><p class="eyebrow">Contents</p><ol><li><a href="#home"><i>01</i>Home explorer</a></li><li><a href="#results"><i>02</i>Comparisons</a></li><li><a href="#island"><i>03</i>Island</a></li><li><a href="#loop"><i>04</i>Learning loop</a></li><li><a href="#method"><i>05</i>Method</a></li><li><a href="#gallery"><i>06</i>More examples</a></li><li><a href="#citation"><i>07</i>BibTeX</a></li></ol></nav>
 </div>
 </header>
 <main id="main">
@@ -67,14 +67,25 @@
 <div class="chapter-head"><div><p class="index">03 <span>/</span> Island</p><h2>Homes on an island</h2></div><p>Every home begins as a graph of rooms and their connections. The film replays how the G-program turns that graph into walls, roofs and furnished rooms, then walks through one of the results.</p></div>
 <figure><video src="island_video.mp4" poster="results/video/island.jpg" width="1920" height="1080" preload="metadata" controls muted playsinline aria-label="Homes built on an island and a flight through one of them"></video><figcaption><span class="ref">Video S5</span><span>Seven recorded homes. Landscape, roofs, wall finishes, the build animation and the camera are presentation choices.</span></figcaption></figure>
 </section>
+<section id="loop" class="chapter">
+<div class="chapter-head"><div><p class="index">04 <span>/</span> Approach</p><h2>The learning loop</h2></div><p>Coding agents learn a program, not a scene. Language-model calls happen while the program is developed; sampling a home afterwards needs none.</p></div>
+<figure><a class="plate-link paper-plate" href="results/page/fig/loop.jpg" aria-label="Open the overview figure at full resolution"><img src="results/page/fig/loop.jpg" width="3000" height="1476" loading="lazy" alt="Task specification feeding a Generator Agent, a Discriminator Agent and an Orchestrator Agent; the G-program produces scenes, the D-program checks them, and a failed check is traced back to the generator code."></a><figcaption><span class="ref">Overview</span><span>The Generator Agent writes and revises a probabilistic G-program, which produces batches of scenes from different random seeds. The Discriminator Agent develops a D-program that checks individual scenes and compares batch statistics with reference data. The green arrows show how a failed clearance check leads from the affected element back to the generator code. Bottom: rendered examples, which the orchestrator may inspect with a vision-capable model.</span><a class="full" href="results/page/fig/loop.jpg">Full size ↗</a></figcaption></figure>
+<ol class="pp-steps">
+<li><b>Task specification</b>Design constraints, reference data, an asset catalogue and scene types define what to generate.</li>
+<li><b>Generator Agent</b>Writes and revises the G-program, a probabilistic program that turns each random seed into a complete scene.</li>
+<li><b>Discriminator Agent</b>Writes the D-program: checks on single scenes, such as reachability and clearances, and comparisons of batch statistics with the reference data.</li>
+<li><b>Trace back</b>Every element is recorded with the command and source line that created it, so a failed check leads straight to the code to revise.</li>
+<li><b>Orchestrator Agent</b>Chooses the next revision from the check results, selected visual reviews and optional user feedback.</li>
+</ol>
+</section>
 <section id="method" class="chapter">
-<div class="chapter-head"><div><p class="index">04 <span>/</span> Method</p><h2>How a home is made</h2></div><p>A brief specifies rooms, target areas and required connections. The G-program constructs the architectural program, then the layout, furnishing and decoration.</p></div>
+<div class="chapter-head"><div><p class="index">05 <span>/</span> Method</p><h2>How a home is made</h2></div><p>A brief specifies rooms, target areas and required connections. The G-program constructs the architectural program, then the layout, furnishing and decoration.</p></div>
 <figure><a class="plate-link paper-plate" href="results/page/fig/stages.svg" aria-label="Open Figure S4 at full resolution"><img src="results/page/fig/stages.svg" width="3000" height="804" loading="lazy" alt="Required rooms and connections, room geometry, furnished home, and a sofa’s provenance record."></a><figcaption><span class="ref">Figure S4</span><span>From spaces and connections (a), to walls and openings (b), to furniture and decoration (c). Room colours match across panels. The sofa record (d) links its placement command to a source line.</span><a class="full" href="results/page/fig/stages.svg">Full size ↗</a></figcaption></figure>
 <div class="subhead"><h3>From a failed check to a source line</h3><p>When a stove overlaps a counter, the scene records identify both placement commands. Each points to its emitting source line and the calling function that supplied the arguments.</p></div>
 <figure><a class="plate-link paper-plate" href="results/page/fig/provenance.svg" aria-label="Open Figure S5 at full resolution"><img src="results/page/fig/provenance.svg" width="3000" height="712" loading="lazy" alt="A stove and counter overlap traced through placement commands to generator code."></a><figcaption><span class="ref">Figure S5</span><span>An overlap (a), the two placement commands (b) and the source lines available for revision (c). Colours follow each object across panels. This is execution provenance, not complete data-flow tracking.</span><a class="full" href="results/page/fig/provenance.svg">Full size ↗</a></figcaption></figure>
 </section>
 <section id="gallery" class="chapter">
-<div class="chapter-head"><div><p class="index">05 <span>/</span> Generated homes</p><h2>Ten more examples</h2></div><p>Single-storey homes sampled from the G-program evaluated in the paper. Each film follows its camera around the furnished rooms.</p></div>
+<div class="chapter-head"><div><p class="index">06 <span>/</span> Generated homes</p><h2>Ten more examples</h2></div><p>Single-story homes sampled from the G-program evaluated in the paper. Each film follows its camera around the furnished rooms.</p></div>
 <figure><div class="home-gallery">
 <figure><video src="results/video/home-01.mp4" poster="results/video/home-01.jpg" width="1920" height="1080" preload="metadata" controls muted loop playsinline aria-label="Home A, US layout"></video><figcaption><span class="ref">S6a</span><span>US layout<small>Two bedrooms and a separate laundry room.</small></span></figcaption></figure>
 <figure><video src="results/video/home-02.mp4" poster="results/video/home-02.jpg" width="1920" height="1080" preload="metadata" controls muted loop playsinline aria-label="Home B, Finnish layout"></video><figcaption><span class="ref">S6b</span><span>Finnish layout<small>Two bedrooms, a closet and a balcony.</small></span></figcaption></figure>
@@ -89,7 +100,7 @@
 </div></figure>
 </section>
 <section id="citation" class="chapter">
-<div class="chapter-head"><div><p class="index">06 <span>/</span> Citation</p><h2>BibTeX</h2></div><p>The arXiv identifier will be added when the preprint is public.</p></div>
+<div class="chapter-head"><div><p class="index">07 <span>/</span> Citation</p><h2>BibTeX</h2></div><p>The arXiv identifier will be added when the preprint is public.</p></div>
 <pre class="pp-bib"><code>@article{rodionov2026apm,
   title   = {Adversarial Procedural Modeling: Learning Programs for Building Interiors},
   author  = {Rodionov, Fedor and Stippel, Christian and Birsak, Michael and Rist, Florian and
