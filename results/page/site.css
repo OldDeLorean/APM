@@ -39,9 +39,8 @@ footer{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:baseline;border-top
 .pp-soon{font:600 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:999px;background:var(--accent-fill);color:var(--accent)}
 .pp-bib{margin:0;padding:18px 20px;overflow-x:auto;border:1px solid var(--rule);background:var(--surface);font:13px/1.55 var(--mono);color:var(--ink)}
 @media(max-width:650px){.pp-authors{font-size:16px;gap:2px 12px}.pp-affil{font-size:13px}.pp-btn{padding:7px 12px;font-size:13px}}
-.pp-steps{list-style:none;counter-reset:pp;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:22px 0 0;padding:0}
-.pp-steps li{counter-increment:pp;border-top:2px solid var(--accent);padding:12px 2px 0;font-size:15px;line-height:1.45;color:var(--secondary)}
-.pp-steps li::before{content:counter(pp,decimal-leading-zero);display:block;font:600 12px/1.4 var(--mono);letter-spacing:.085em;color:var(--accent);margin-bottom:4px}
+.pp-steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:22px 0 0;padding:0}
+.pp-steps li{border-top:2px solid var(--accent);padding:12px 2px 0;font-size:15px;line-height:1.45;color:var(--secondary)}
 .pp-steps b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 @media(max-width:900px){.pp-steps{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.pp-steps{grid-template-columns:1fr}}
