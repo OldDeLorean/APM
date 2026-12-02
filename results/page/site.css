@@ -44,3 +44,5 @@ footer{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:baseline;border-top
 .pp-steps b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 @media(max-width:900px){.pp-steps{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.pp-steps{grid-template-columns:1fr}}
+[data-theme=dark] .apm-logo .lg-gen{fill:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .apm-logo .lg-gen{fill:var(--ink)}}
